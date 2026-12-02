@@ -1,0 +1,72 @@
+{
+  "name": "@framera/ai-sdk-provider",
+  "version": "1.0.0",
+  "description": "Framera provider for the Vercel AI SDK: finished AI films up to a minute long from one prompt, with dialogue, sound and music.",
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "ai",
+    "ai-sdk",
+    "vercel",
+    "framera",
+    "video",
+    "text-to-video",
+    "image-to-video",
+    "video-generation",
+    "ai-video"
+  ],
+  "author": "Framera AI",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@ai-sdk/provider": "^4.0.40",
+    "@ai-sdk/provider-utils": "^5.0.87"
+  },
+  "devDependencies": {
+    "@ai-sdk/fal": "^3.0.90",
+    "@types/node": "^26.6.11",
+    "ai": "^7.0.187",
+    "tsup": "^8.5.1",
+    "typescript": "^7.0.2",
+    "vitest": "^3.2.7",
+    "zod": "^4.6.7"
+  },
+  "sideEffects": false,
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist/**/*",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://developer.framera.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/framera-ai/framera-ai-sdk-provider.git"
+  },
+  "bugs": {
+    "url": "https://github.com/framera-ai/framera-ai-sdk-provider/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "zod": "^3.25.76 || ^4.1.8"
+  },
+  "main": "./dist/index.cjs"
+}
